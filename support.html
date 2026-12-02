@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · EnCFU</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --bg: #ffffff; --line: #d2d2d7; --accent: #2f6f4f; --box: #f3f6f4; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #161617; --line: #3a3a3c; --accent: #7cc39b; --box: #1f2622; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 2.2em 0 .5em; }
+  h3 { font-size: 1.02rem; margin: 1.6em 0 .3em; }
+  p, li { max-width: 68ch; }
+  ul { padding-left: 1.3em; }
+  li { margin: .3em 0; }
+  .meta { color: var(--muted); margin: 0 0 28px; }
+  .contact { background: var(--box); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 6px; }
+  .contact p { margin: .3em 0; }
+  a { color: var(--accent); }
+  nav { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+  nav a { margin-right: 1.2em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Support</h1>
+  <p class="meta">EnCFU: colony counting for agar plates, for iPhone</p>
+
+  <div class="contact">
+    <p><strong>Contact:</strong> <a href="mailto:furimazine.apps@gmail.com">furimazine.apps@gmail.com</a></p>
+    <p>The easiest way is <strong>⋯ ▸ Send feedback</strong> in the app. It adds the app version and device details, so a problem is easier to reproduce. We usually reply within a few working days.</p>
+    <p>New to the app? Read the <a href="manual.html">User manual</a>, or replay the tour in the app with <strong>⋯ ▸ Show tutorial</strong>.</p>
+  </div>
+
+  <h2>What EnCFU does</h2>
+  <p>Photograph an agar plate or open a photo, and EnCFU finds the agar, marks each colony and gives you the count. You can correct the marks, calculate CFU/mL, and see colony sizes, colours and how evenly the plate was spread. It runs entirely on your device: no account, no internet connection and no upload.</p>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>iPhone with iOS 17 or later (it also runs on iPad, in the iPhone layout)</li>
+    <li>A camera to photograph plates (you can also open existing photos)</li>
+  </ul>
+
+  <h2>Common questions</h2>
+
+  <h3>How do I get the best count?</h3>
+  <ul>
+    <li>Take the lid off and put the plate on a dark background.</li>
+    <li>Hold the phone straight above the plate, filling most of the frame. The camera screen shows when the phone is level.</li>
+    <li>Use even light and avoid glare. Light from below (a light box) works very well.</li>
+    <li>Check that the yellow agar boundary matches the edge of the agar.</li>
+  </ul>
+
+  <h3>The count is wrong. How do I fix it?</h3>
+  <p>Tap <strong>Edit</strong>. Use <strong>Add</strong> to tap a missed colony (drag to set its size), <strong>Delete</strong> to tap a false mark, and <strong>Boundary</strong> if the agar outline is in the wrong place. The arrows undo and redo. See <a href="manual.html#edit">Correcting the marks</a> in the manual.</p>
+
+  <h3>The app shows a red "too dense" warning</h3>
+  <p>The colonies have merged into streaks over much of the plate, so a precise count isn't possible. Repeat the plating with a higher dilution and count that plate instead. Plates in the usual 30–300 colony range give the most reliable results.</p>
+
+  <h3>How do I calculate CFU/mL?</h3>
+  <p>Open <strong>Results</strong> and enter the dilution factor and the volume you spread on the plate (µL) in the CFU calculator. EnCFU calculates CFU/mL of the original sample = colonies × dilution factor ÷ plated volume (mL).</p>
+
+  <h3>How do I save or share results?</h3>
+  <p>Plates are saved automatically. To share, open <strong>⋯</strong> and choose the picture with marks (PNG), the colony table (CSV) or the plate file (<code>.colony</code>), or tap <strong>Share results</strong> at the bottom of Results. A <code>.colony</code> file keeps the photo, marks, outline, scale and counts together, so you or a colleague can open and edit it again later.</p>
+
+  <h3>Where are my plates stored? How do I delete them?</h3>
+  <p>Only on your device, under <strong>Plates on this phone</strong>, where you can also delete them. <strong>Deleting the app deletes all kept plates</strong>, so share any you need first. App updates from the App Store keep your plates. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+
+  <h3>Does the app send my photos anywhere?</h3>
+  <p>No. The analysis, including the neural network, runs on your device, and the app works offline.</p>
+
+  <h2>Reporting a problem</h2>
+  <p>Please include:</p>
+  <ul>
+    <li>what you did and what you expected,</li>
+    <li>the app version (shown in Send feedback and in ⋯ ▸ About),</li>
+    <li>if you can, the plate photo or <code>.colony</code> file. Only share photos you are allowed to share.</li>
+  </ul>
+
+  <nav><a href="manual.html">User manual</a><a href="privacy.html">Privacy Policy</a></nav>
+</main>
+</body>
+</html>
