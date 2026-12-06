@@ -22,6 +22,8 @@
   .toc ol { margin: .4em 0; }
   .note { background: var(--box); border-radius: 6px; padding: 10px 14px; }
   .warn { color: var(--warn); }
+  .safety { border: 2px solid var(--warn); border-radius: 8px; padding: 12px 16px; margin: 0 0 24px; }
+  .safety strong { color: var(--warn); }
   table { border-collapse: collapse; width: 100%; margin: .6em 0 1em; font-size: .95rem; }
   th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
   th { font-weight: 600; white-space: nowrap; }
@@ -30,14 +32,19 @@
   a { color: var(--accent); }
   nav { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
   nav a { margin-right: 1.2em; }
+  .tm { margin-top: 2em; font-size: .8em; color: #6b7280; }
 </style>
 </head>
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For iPhone · version 0.4.42</p>
+  <p class="meta">For iPhone · version 0.4.59</p>
 
-  <p>EnCFU counts bacterial colonies on agar plates from a photo. It finds the agar, marks each colony, and gives you the count, CFU/mL and a short description of the plate. You can check and correct every mark. Everything runs on your device, offline.</p>
+  <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a short description of the plate. You can check and correct every mark. Everything runs on your device, offline.</p>
+
+  <div class="safety" id="safety">
+    <strong>Lab safety comes first.</strong> EnCFU does not replace your lab’s safety rules and does not endorse ignoring them. Many biosafety labs, for example BSL‑2, BSL‑3 and BSL‑4 labs, forbid and advise against using personal phones inside, because a phone handled in the lab can carry infectious material out of it. Use your iPhone only where your institution’s biosafety rules allow it, and follow those rules at all times. Never open a plate where your rules do not allow it, and never skip a safety step, just to take a photo. If you are unsure, ask your biosafety officer.
+  </div>
 
   <div class="toc">
     <strong>Contents</strong>
@@ -59,27 +66,28 @@
 
   <h2 id="start">1. Quick start</h2>
   <ol>
-    <li>Take the lid off and put the plate on a dark background.</li>
-    <li>Tap <b class="ui">Camera</b>, hold the phone level above the plate, and take the photo.</li>
+    <li>Put the plate on a dark background. Take the lid off only where your lab’s safety rules allow it (see <a href="#safety">Lab safety</a>).</li>
+    <li>Tap <b class="ui">Photograph a plate</b> on the start screen (or <b class="ui">Camera</b> at the top), hold the phone level above the plate, and take the photo.</li>
     <li>EnCFU counts the colonies straight away. The number appears at the top left.</li>
     <li>Check the marks. Tap <b class="ui">Edit</b> to add missed colonies or delete false marks.</li>
     <li>Tap <b class="ui">Results</b>, enter the dilution factor and plated volume, and read CFU/mL.</li>
   </ol>
-  <p>The first time you open the app, a short tour shows these steps on an example plate. Replay it any time with <b class="ui">⋯ ▸ Show tutorial</b>.</p>
+  <p>The first time you open the app, a short tour shows these steps on an example plate. Replay it any time with <b class="ui">⋯ ▸ Getting started tour</b>. A second, optional tour, <b class="ui">⋯ ▸ Editing tour</b>, shows how to correct a count: the agar boundary, adding, moving, resizing and deleting marks, drawing, flags, and Excluded and Dense areas.</p>
 
   <h2 id="screen">2. The main screen</h2>
+  <p>When no plate is open, the start screen shows a <b>Safety first</b> reminder, <b class="ui">Photograph a plate</b> (with a hint: lid off if your rules allow, on a dark background, or lit from below in a dark box), <b class="ui">Open photos</b>, and <b class="ui">Plates on this phone</b> once you have kept plates. With a plate open, the screen has these items:</p>
   <table>
     <tr><th>Item</th><th>What it does</th></tr>
     <tr><td>Camera</td><td>Opens the camera to photograph a plate.</td></tr>
     <tr><td>Open</td><td>Opens photos from your library, or saved <code>.colony</code> plates from Files.</td></tr>
     <tr><td>Run detection</td><td>Counts the plate again, for example after you move the boundary.</td></tr>
     <tr><td>Saved</td><td>Shows that your changes are saved automatically ("Saving…" while it works).</td></tr>
-    <tr><td>⋯</td><td>The menu: open, fit the whole plate on screen, share, tutorial, this manual, feedback, support, privacy policy and About.</td></tr>
+    <tr><td>⋯</td><td>The menu: open, fit the whole plate on screen, share, the Getting started and Editing tours, this manual, feedback, support, privacy policy and About.</td></tr>
     <tr><td>Count (e.g. "42 colonies")</td><td>The number of colonies inside the agar boundary. Tap it to open or close Results.</td></tr>
     <tr><td>⚠ badge under the count</td><td>The number of things the app asks you to check, for example the agar boundary. Tap the count to see them at the top of Results (red ⛔ items are serious).</td></tr>
-    <tr><td>Plate name</td><td>Shown next to the count. Tap it to name the plate (for example the sample and dilution).</td></tr>
+    <tr><td>Plate name</td><td>Shown next to the count. Tap it to name the plate (for example the sample and dilution), or to read the name from a printed label. See <a href="#label">Plate name and printed labels</a>.</td></tr>
     <tr><td>Plates</td><td>The list of plates you have opened and kept. See <a href="#plates">Plates on this phone</a>.</td></tr>
-    <tr><td>Legend</td><td>Tap ▸ to show what each colour of mark and line means.</td></tr>
+    <tr><td>Legend</td><td>Tap ▸ to show what each color of mark and line means.</td></tr>
     <tr><td>Edit · Settings · Results</td><td>The three tabs at the bottom.</td></tr>
   </table>
   <p>On the plate, <b>pinch</b> to zoom and <b>drag with two fingers</b> to move. With no editing tool chosen, one finger also moves the view. <b class="ui">⋯ ▸ Fit whole plate on screen</b> shows the whole plate again.</p>
@@ -93,7 +101,7 @@
     <li>After the photo, pinch it to check focus and glare, then tap <b class="ui">Use photo</b> or <b class="ui">Retake</b>.</li>
     <li>Photos taken in the app are also added to your Photos library, if you allow it.</li>
   </ul>
-  <div class="note"><strong>Tips for a good count:</strong> lid off, dark background, even light without glare. Light from below (a light box) works very well. Keep the plate in focus.</div>
+  <div class="note"><strong>Tips for a good count:</strong> lid off (only where your lab’s safety rules allow it), dark background, even light without glare. Light from below (a light box) works very well. Keep the plate in focus.</div>
 
   <h2 id="open">4. Opening photos and saved plates</h2>
   <p>Tap <b class="ui">Open</b> (or <b class="ui">⋯ ▸ Open photos or a plate…</b>) to choose one or more plate photos, or a <code>.colony</code> file saved earlier. Each photo opens as a plate and is counted at once. A <code>.colony</code> file opens with its marks, boundary and settings, ready to edit. You can also open a <code>.colony</code> file from Files, Mail or Messages and choose EnCFU.</p>
@@ -110,27 +118,22 @@
   <p>Tap <b class="ui">Edit</b> to show the tools. Tap a tool to choose it; tap it again to put it away. Tap <b class="ui">Done</b> to close the tools. Two-finger pinch and drag always move the view and never change a mark.</p>
   <table>
     <tr><th>Tool</th><th>How to use it</th></tr>
-    <tr><td>Add</td><td>Tap a missed colony to mark it at the default size. Drag from the colony's centre to set the size yourself.</td></tr>
+    <tr><td>Add</td><td>Tap a missed colony to mark it at the default size. Drag from the colony's center to set the size yourself.</td></tr>
     <tr><td>Draw</td><td>Draw a loop around a colony to mark it at exactly that size and shape. Tap a colony to add it sized to its edge. Scratch back and forth over marks to delete them.</td></tr>
     <tr><td>Delete</td><td>Tap a mark or a pink flag to remove it. Tap inside an area (away from marks) to remove the area.</td></tr>
-    <tr><td>Move / resize</td><td>Tap a mark to select it. Drag the centre to move it, the rim to scale it, the square handles to stretch one axis, and the round handle to rotate it.</td></tr>
+    <tr><td>Move / resize</td><td>Tap a mark to select it. Drag the center to move it, the rim to scale it, the square handles to stretch one axis, and the round handle to rotate it.</td></tr>
     <tr><td>Boundary</td><td>Moves the agar boundary. Drag along the agar edge to trace it (part of the way is enough), or drag the handles. Then tap <b class="ui">Run detection</b> to count inside the new boundary.</td></tr>
     <tr><td>Area</td><td>Draw a loop around part of the plate. Choose the kind first:
       <br><b>Excluded</b>: an agar defect, bubble, label or scratch. Nothing inside is detected or counted.
       <br><b>Dense</b>: a patch of crowded colonies. They are still counted.</td></tr>
     <tr><td>↶ ↷</td><td>Undo and redo. Undo also brings back marks, flags and areas you deleted.</td></tr>
   </table>
-  <h3>Long press on a mark</h3>
-  <p>Hold a finger on a mark for half a second to open a small menu:</p>
-  <ul>
-    <li><b class="ui">Facts</b>: the colony's size, shape, colour and outline type.</li>
-    <li><b class="ui">Delete</b>: removes the mark.</li>
-    <li><b class="ui">Make round</b>: turns an oval mark back into a circle.</li>
-    <li><b class="ui">Close</b>: closes the menu.</li>
-  </ul>
+  <h3>Double tap on a mark</h3>
+  <p>Double tap a mark (with no edit tool chosen, or with <b class="ui">Move / resize</b>) to see the colony's facts: its size, shape, color and outline type. Tap anywhere else to close them. To delete a mark use <b class="ui">Delete</b>, and to reshape it use <b class="ui">Move / resize</b> (both under <b class="ui">Edit</b>).</p>
 
   <h2 id="results">7. Results</h2>
   <p>Tap <b class="ui">Results</b>, or tap the count. Sections with a heading open and close when you tap them. Tap <b>ⓘ</b> next to an item for a short explanation.</p>
+  <p>Color, census and outline measurements start in the background as soon as a plate is counted, while you check or edit the marks. They are saved with the plate, so a kept plate shows them at once when you open it again. After an edit, only the colonies you changed (and their neighbors) are measured again.</p>
 
   <h3>Count details</h3>
   <table>
@@ -150,31 +153,42 @@
 
   <h3>Size distribution</h3>
   <p>The share of colonies in each diameter class (from under 1 mm to over 5 mm), with the median diameter. Sizes in mm depend on the scale (see <a href="#settings">Agar diameter</a>).</p>
+  <p id="showbar"><b>Show these colonies on the plate:</b> tap a bar once to select it, then tap it again and choose <b class="ui">Yes</b>. The plate opens with the colonies of that size ringed in cyan and the others dimmed; a chip above the plate (for example “3–4 mm · 16”) names the group. Tap <b class="ui">✕</b> on the chip to show all marks again. The same works for the color bars, which helps to find one kind of colony in a mixed sample.</p>
 
   <h3>Plating homogeneity</h3>
-  <p>Switch on <b class="ui">Analyse spatial homogeneity</b> to check how evenly the sample was spread. It needs at least 15 counted colonies and the agar boundary. The plate is compared with 99 random layouts of the same number of colonies:</p>
+  <p>Switch on <b class="ui">Analyze spatial homogeneity</b> to check how evenly the sample was spread. It needs at least 15 counted colonies and the agar boundary. The plate is compared with 99 random layouts of the same number of colonies:</p>
   <ul>
     <li><b>Overall</b>: Homogeneous, Somewhat homogeneous, or Not homogeneous.</li>
-    <li><b>Clustering</b>: whether colonies have more neighbours within 5 mm than chance. Clustered growth makes merged colonies and count errors more likely.</li>
+    <li><b>Clustering</b>: whether colonies have more neighbors within 5 mm than chance. Clustered growth makes merged colonies and count errors more likely.</li>
     <li><b>Spacing</b>: the distance to the nearest colony compared with random.</li>
     <li><b>Meniscus pooling</b>: extra colonies crowded at the dish edge, where leftover liquid runs.</li>
   </ul>
 
-  <h3>Colour distribution</h3>
-  <p>The share of colonies in each colour group (white, yellow, red, violet, blue), as they look in the photo. Lighting and the agar colour affect it.</p>
+  <h3>Color distribution</h3>
+  <p>The share of colonies in each color group: white / cream / gray, yellow, orange / brown, red, pink, violet, blue, green and dark. Each colony is judged against the agar around it, the way a person sees it on screen, so the colors are named as they look in the photo, not as the true pigment. Lighting and the agar color affect them.</p>
+  <ul>
+    <li><b>Plates lit from below.</b> Colonies absorb the light coming through the agar, so even white colonies can look brown or dark, just as white paper held in front of a lamp looks dark. The app names them as they look.</li>
+    <li><b>Blood agar.</b> Pale colonies take on the red of the agar and may be counted as pink. When pink colonies are found on red agar, a note under the chart says so.</li>
+  </ul>
+
+  <p>Colonies with only a faint tint next to their agar are counted as white / cream / gray. Tap a color bar twice to see those colonies on the plate (see <a href="#showbar">above</a>).</p>
 
   <h3>Colony census</h3>
   <table>
     <tr><td>Colonies standing alone</td><td>Colonies that touch no other colony, with their median diameter and the share that are elongated (aspect ratio over 1.4).</td></tr>
     <tr><td>Touching colonies</td><td>Colonies that touch at least one other colony.</td></tr>
-    <tr><td>Colonies with a halo</td><td>Colonies with a clear or coloured zone around them (for example haemolysis or lipolysis), with the median halo width.</td></tr>
-    <tr><td>Nearest colony</td><td>The median distance from a colony to its nearest neighbour.</td></tr>
-    <tr><td>Agar area occupied</td><td>The percentage of the agar covered by colony marks.</td></tr>
+    <tr><td>Colonies with a halo</td><td>Colonies with a clear or colored zone around them (for example hemolysis or lipolysis), with the median halo width.</td></tr>
+    <tr><td>Nearest colony</td><td>The median distance from a colony to its nearest neighbor.</td></tr>
+    <tr><td>Agar area occupied</td><td>The percentage of the agar covered by colony marks. Excluded areas are not counted as agar.</td></tr>
   </table>
   <p><b class="ui">Show measured outlines and flags</b> draws each colony's traced outline on the plate. <b class="ui">Export colony table</b> shares a CSV with one row per colony.</p>
 
+  <h3 id="label">Plate name and printed labels</h3>
+  <p>Type a name under <b class="ui">Plate name</b>, or tap the plate name next to the count. It replaces the photo’s file name on screen, in the Plates list and in shared results.</p>
+  <p>If the plate has a printed label, tap <b class="ui">Read label</b> in the Plate name window (or <b class="ui">Read plate label</b> in Results). EnCFU reads printed text and barcodes (QR, Data Matrix, Code 128 and others) on the iPhone, offline. It also reads a label on the dish base that shows mirror-written through the agar. What it finds appears as buttons, barcodes first (▦); tap one to add it to the name, edit if needed, and tap <b class="ui">Save</b>. Nothing changes until you tap Save. If the label is not in the plate photo or is too small, tap <b class="ui">From another photo</b> and choose or take a close-up of the label. Handwriting is often not read.</p>
+
   <h3>Share results</h3>
-  <p>The button at the bottom shares a CSV file with the plate's results: count, CFU/mL, size and colour classes, agar area occupied and the app version.</p>
+  <p>The button at the bottom shares a CSV file with the plate's results: count, CFU/mL, size and color classes, agar area occupied and the app version.</p>
 
   <h2 id="settings">8. Settings</h2>
   <h3>Detection</h3>
@@ -198,7 +212,7 @@
   <h3>Display</h3>
   <table>
     <tr><td>Theme</td><td>Dark, Light, or Match system.</td></tr>
-    <tr><td>Colour by origin</td><td>Shows detected marks and marks you added in different colours.</td></tr>
+    <tr><td>Color by origin</td><td>Shows detected marks and marks you added in different colors.</td></tr>
     <tr><td>Dim area outside boundary</td><td>Darkens the plate outside the agar boundary.</td></tr>
     <tr><td>Show boundary</td><td>Shows or hides the yellow boundary line.</td></tr>
     <tr><td>Show outlines</td><td>Shows or hides the mark outlines.</td></tr>
@@ -228,20 +242,24 @@
   <ul>
     <li><b>Red "too dense" warning:</b> the colonies have merged into streaks over much of the plate, so a precise count isn't possible. Repeat the plating with a higher dilution. Plates with about 30–300 colonies give the most reliable counts.</li>
     <li><b>Red boundary warning:</b> the app could not find the agar edge. Use <b class="ui">Edit ▸ Boundary</b> to place it on the agar edge, then tap <b class="ui">Run detection</b>.</li>
+    <li><b>Lab safety:</b> follow your institution’s biosafety rules. Many BSL‑2, BSL‑3 and BSL‑4 labs forbid and advise against using personal phones inside. EnCFU does not endorse using a phone where it is not allowed. See <a href="#safety">Lab safety</a> at the top of this manual.</li>
     <li><b>Always check the marks.</b> EnCFU is a counting aid for research and teaching. Check the result before you rely on it.</li>
+    <li><b>For laboratory research use. Not for medical diagnosis.</b> EnCFU is not a medical device and must not be used to diagnose or treat patients.</li>
   </ul>
 
   <h2 id="help">12. Help and feedback</h2>
   <ul>
-    <li><b class="ui">⋯ ▸ Show tutorial</b>: replays the tour.</li>
+    <li><b class="ui">⋯ ▸ Getting started tour</b>: replays the first-run tour.</li>
+    <li><b class="ui">⋯ ▸ Editing tour</b>: how to correct marks, the boundary, flags and areas.</li>
     <li><b class="ui">⋯ ▸ User manual</b>, <b class="ui">Support</b> and <b class="ui">Privacy policy</b>: these pages, kept in the app so they also work offline.</li>
     <li><b class="ui">⋯ ▸ Send feedback</b>: opens a draft email with the app version and device details (never photos, plate names or counts). Nothing is sent until you press Send in your mail app.</li>
-    <li><b class="ui">⋯ ▸ About</b>: the app version.</li>
+    <li><b class="ui">⋯ ▸ About</b>: the app version and credits.</li>
     <li>Email: <a href="mailto:furimazine.apps@gmail.com">furimazine.apps@gmail.com</a></li>
   </ul>
   <p>The example plate in the tutorial is from Makrai et al. 2023, Scientific Data (CC BY 4.0). The neural network was trained on public plate photos: Makrai et al. 2023, Du et al. 2026 and the Figshare plates of Bioengineering 2022, all CC BY 4.0.</p>
 
   <nav><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
+  <p class="tm">iPhone, iPad and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
 </main>
 </body>
 </html>

@@ -20,8 +20,11 @@
   .contact { background: var(--box); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 6px; }
   .contact p { margin: .3em 0; }
   a { color: var(--accent); }
+  .safety { border: 2px solid #b91c1c; border-radius: 8px; padding: 12px 16px; }
+  @media (prefers-color-scheme: dark) { .safety { border-color: #f87171; } }
   nav { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
   nav a { margin-right: 1.2em; }
+  .tm { margin-top: 2em; font-size: .8em; color: #6b7280; }
 </style>
 </head>
 <body>
@@ -36,7 +39,10 @@
   </div>
 
   <h2>What EnCFU does</h2>
-  <p>Photograph an agar plate or open a photo, and EnCFU finds the agar, marks each colony and gives you the count. You can correct the marks, calculate CFU/mL, and see colony sizes, colours and how evenly the plate was spread. It runs entirely on your device: no account, no internet connection and no upload.</p>
+  <p>Photograph an agar plate or open a photo, and EnCFU finds the agar, marks each colony and gives you the count. You can correct the marks, calculate CFU/mL, and see colony sizes, colors and how evenly the plate was spread. It runs entirely on your device: no account, no internet connection and no upload.</p>
+
+  <h2>Lab safety</h2>
+  <p class="safety"><strong>EnCFU does not replace your lab’s safety rules.</strong> Many biosafety labs, for example BSL‑2, BSL‑3 and BSL‑4 labs, forbid and advise against using personal phones inside. Use your iPhone only where your institution’s biosafety rules allow it, and never skip a safety step to take a photo.</p>
 
   <h2>Requirements</h2>
   <ul>
@@ -48,7 +54,7 @@
 
   <h3>How do I get the best count?</h3>
   <ul>
-    <li>Take the lid off and put the plate on a dark background.</li>
+    <li>Put the plate on a dark background. Take the lid off only where your lab’s safety rules allow it.</li>
     <li>Hold the phone straight above the plate, filling most of the frame. The camera screen shows when the phone is level.</li>
     <li>Use even light and avoid glare. Light from below (a light box) works very well.</li>
     <li>Check that the yellow agar boundary matches the edge of the agar.</li>
@@ -81,6 +87,7 @@
   </ul>
 
   <nav><a href="manual.html">User manual</a><a href="privacy.html">Privacy Policy</a></nav>
+  <p class="tm">iPhone, iPad and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
 </main>
 </body>
 </html>
