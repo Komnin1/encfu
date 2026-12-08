@@ -39,7 +39,7 @@
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For iPhone · version 0.4.82</p>
+  <p class="meta">For iPhone · version 0.4.83</p>
 
   <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a short description of the plate. You can check and correct every mark. Everything runs on your device, offline.</p>
 
@@ -203,7 +203,7 @@
   <p>The census measures colonies from their <b>outlines</b>, the colony edge found in the photo inside each mark. The outline is made in one of two ways:</p>
   <ul>
     <li><b>Traced outline</b> (cyan on the plate): for a colony standing alone. The app follows 72 rays out from the center of the mark and places the edge where the color changes halfway from the colony to the agar around it. The outline is smoothed and cut back to the mark: it reaches at most a fifth of the mark’s radius past the mark’s edge. Only colonies whose edge is clear enough (good contrast with the agar, outline 0.6 to 1.5 times the mark’s size) get a traced outline; the others are not measured. Double tap a mark and look for <b>outline Ø</b> in the facts.</li>
-    <li><b>Network outline</b> (violet): for a colony that touches another one. A small outline network separates the colony from its neighbors. Its outlines are scaled down (×0.84) to match the edges of traced outlines. You can also ask for a network outline on a colony standing alone (<b class="ui">Outline with network</b> in its facts); it then counts in the median of colonies standing alone. Treat the shape of a network outline as a rough guide.</li>
+    <li><b>Network outline</b> (violet): for a colony that touches another one. A small outline network separates the colony from its neighbors. Its outlines are scaled down (×0.84) to match the edges of traced outlines. You can also ask for a network outline on a colony standing alone (<b class="ui">Outline with network</b> in its facts; <b class="ui">Use traced outline</b> switches back); it then counts in the median of colonies standing alone. Treat the shape of a network outline as a rough guide.</li>
   </ul>
   <p>The <b>diameter</b> of an outline is the diameter of a circle with the same area. Because the outline sits on the colony edge, inside or close to the mark, the median diameter in the census is usually <b>smaller</b> than the median in <a href="#size">Size distribution</a>, which uses the marks.</p>
   <p class="note">The outline depends on the mark. A mark that is <b>too small</b> cuts the outline short, so the colony looks smaller than it is and its shape follows the mark; a mark that is far too large or too small may give no outline at all. Check and resize marks before you rely on sizes, shapes or halos.</p>
