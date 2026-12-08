@@ -14,6 +14,7 @@
   h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
   h2 { font-size: 1.35rem; margin: 2.4em 0 .5em; padding-top: .6em; border-top: 1px solid var(--line); }
   h3 { font-size: 1.05rem; margin: 1.6em 0 .3em; }
+  h4 { font-size: .95rem; margin: 1.2em 0 .3em; color: var(--fg); }
   p, li, dd { max-width: 70ch; }
   ul, ol { padding-left: 1.3em; }
   li { margin: .3em 0; }
@@ -38,7 +39,7 @@
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For iPhone · version 0.4.81</p>
+  <p class="meta">For iPhone · version 0.4.82</p>
 
   <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a short description of the plate. You can check and correct every mark. Everything runs on your device, offline.</p>
 
@@ -130,7 +131,7 @@
       <br><b>Dense</b>: a patch of crowded colonies. They are still counted.</td></tr>
     <tr><td>↶ ↷</td><td>Undo and redo. Undo also brings back marks, flags and areas you deleted.</td></tr>
   </table>
-  <h3>Double tap on a mark</h3>
+  <h3 id="marks">Double tap on a mark</h3>
   <p>Double tap a mark (with no edit tool chosen, or with <b class="ui">Move / resize</b>) to see the colony's facts: its size, shape, color and outline type. Tap anywhere else to close them. To delete a mark use <b class="ui">Delete</b>, and to reshape it use <b class="ui">Move / resize</b> (both under <b class="ui">Edit</b>).</p>
 
   <h2 id="results">7. Results</h2>
@@ -153,8 +154,9 @@
   <p class="note">CFU/mL of the original sample = colonies × dilution factor ÷ plated volume (mL)</p>
   <p>Example: 42 colonies, dilution 10⁵, 100 µL plated → 42 × 10⁵ ÷ 0.1 = 4.2 × 10⁷ CFU/mL. To get the total CFU in the parent suspension, multiply CFU/mL by its volume in mL. The values are saved with the plate; a new plate starts with both fields empty.</p>
 
-  <h3>Size distribution</h3>
+  <h3 id="size">Size distribution</h3>
   <p>The share of colonies in each diameter class (from under 1 mm to over 5 mm), with the median diameter. Sizes in mm depend on the scale (see <a href="#settings">Agar diameter</a>).</p>
+  <p class="note">These sizes are the diameters of the <b>colony marks</b>, not of the colonies themselves. A mark can be a little larger or smaller than its colony, so the chart and its median are not a precise measure of colony size. Their main use is an overview: an estimate of how colony sizes are distributed on the plate. To make the median more precise, check the marks and resize those that do not fit their colony with <b class="ui">Move / resize</b>. For sizes measured from the colony edge, see <a href="#census">Colony census</a>.</p>
   <p id="showbar"><b>Show these colonies on the plate:</b> tap a bar once to select it, then tap it again and choose <b class="ui">Yes</b>. The plate opens with the colonies of that size ringed in cyan and the others dimmed; a chip above the plate (for example “3–4 mm · 16”) names the group. Tap <b class="ui">✕</b> on the chip to show all marks again. The same works for the color bars, which helps to find one kind of colony in a mixed sample.</p>
 
   <h3>Plating homogeneity</h3>
@@ -164,7 +166,19 @@
     <li><b>Clustering</b>: whether colonies have more neighbors within 5 mm than chance. Clustered growth makes merged colonies and count errors more likely.</li>
     <li><b>Spacing</b>: the distance to the nearest colony compared with random.</li>
     <li><b>Meniscus pooling</b>: extra colonies crowded at the dish edge, where leftover liquid runs.</li>
+    <li><b>Asymmetric distribution</b>: more colonies on one side of the plate, given as a clock direction (12 o’clock is the top of the photo).</li>
   </ul>
+  <h4>How the results are calculated</h4>
+  <p>All four checks are <b>Monte Carlo tests against complete spatial randomness</b> (a homogeneous Poisson pattern). The app makes 99 random layouts with the same number of colonies as the plate. Each random colony is a point placed uniformly at random on the agar inside the boundary, outside any excluded areas. Every check measures the plate and the 99 layouts in the same way. Because the random layouts sit on the same agar, with the same edge and excluded areas, no edge correction is needed. The random layouts come from a fixed seed, so the same plate always gives the same result.</p>
+  <p>The p-value is the rank of the plate among the random layouts: p = (number of random layouts at least as extreme as the plate + 1) ÷ (99 + 1). The smallest possible value is therefore 0.01, shown as “p ≤ 0.01”. A result counts as significant at p &lt; 0.05. Colonies are treated as points at the centers of their marks; distances are in mm.</p>
+  <table>
+    <tr><th>Check</th><th>What is measured</th><th>Test</th></tr>
+    <tr><td>Clustering</td><td>For each colony, the number of other colonies within 5 mm of its center, averaged over all colonies (this is Ripley’s K at r = 5 mm, without the area factor). Shown as the plate’s value ÷ the mean of the random layouts (“1.0× random” = as random).</td><td>One-sided: the share of random layouts with as many neighbors or more.</td></tr>
+    <tr><td>Spacing</td><td>The mean distance from each colony to its nearest neighbor, ÷ the same mean in the random layouts (a nearest-neighbor ratio in the manner of Clark and Evans, with the random value taken from this agar instead of a formula). Below 0.9: closer than random; above 1.1: farther apart than random.</td><td>Ratio only, no p-value.</td></tr>
+    <tr><td>Meniscus pooling</td><td>The share of colonies in the rim band (closer to the boundary than 10% of the agar radius), ÷ the same share in the random layouts.</td><td>Two-sided: twice the smaller tail. Pooling is reported when significant and above 1×.</td></tr>
+    <tr><td>Asymmetric distribution</td><td>The mean position of all colonies (their centroid). Its distance from the agar center, as a share of the agar radius; its direction gives the clock hour.</td><td>One-sided: the share of random layouts whose centroid is at least as far off center.</td></tr>
+  </table>
+  <p><b>Overall</b> is set by the clustering check alone: <b>Homogeneous</b> when clustering is not significant (p ≥ 0.05) or under 1.25× random; <b>Somewhat homogeneous</b> when it is significant and 1.25–1.75× random; <b>Not homogeneous</b> when it is significant and 1.75× random or more. The other three lines describe the pattern but do not change the overall result.</p>
 
   <h3>Color distribution</h3>
   <p>The share of colonies in each color group: white / cream / gray, yellow, orange / brown, red, pink, violet, blue, green and dark. Each colony is judged against the agar around it, the way a person sees it on screen, so the colors are named as they look in the photo, not as the true pigment. Lighting and the agar color affect them.</p>
@@ -174,16 +188,28 @@
   </ul>
 
   <p>Colonies with only a faint tint next to their agar are counted as white / cream / gray. Tap a color bar twice to see those colonies on the plate (see <a href="#showbar">above</a>).</p>
+  <p>To see the measured color of a single colony, <a href="#marks">double tap its mark</a>: the facts show its color group, its hex value (for example #D8C9A0) and the hex value of the agar around it. The hex values of every colony and its agar are also in the colony table (<b class="ui">Export colony table</b>, columns <code>colony_hex</code> and <code>agar_hex</code>). Colors are measured in CIELAB from the photo and converted to sRGB hex, so they depend on the lighting and the camera as described above.</p>
 
-  <h3>Colony census</h3>
+  <h3 id="census">Colony census</h3>
   <table>
-    <tr><td>Colonies standing alone</td><td>Colonies that touch no other colony, with their median diameter and the share that are elongated (aspect ratio over 1.4).</td></tr>
+    <tr><td>Colonies standing alone</td><td>Colonies that touch no other colony, with the median diameter of their <b>outlines</b> (not of their marks) and the share that are elongated (aspect ratio over 1.4).</td></tr>
     <tr><td>Touching colonies</td><td>Colonies that touch at least one other colony.</td></tr>
-    <tr><td>Colonies with a halo</td><td>Colonies with a clear or colored zone around them (for example hemolysis or lipolysis), with the median halo width.</td></tr>
+    <tr><td>Colonies with a halo</td><td>Colonies with a clear or colored zone around them (for example hemolysis or lipolysis), with the median halo width. See <a href="#halo">Halo</a> below.</td></tr>
     <tr><td>Nearest colony</td><td>The median distance from a colony to its nearest neighbor.</td></tr>
     <tr><td>Agar area occupied</td><td>The percentage of the agar covered by colony marks. Excluded areas are not counted as agar.</td></tr>
   </table>
-  <p><b class="ui">Show measured outlines and flags</b> draws each colony's traced outline on the plate. <b class="ui">Export colony table</b> shares a CSV with one row per colony.</p>
+  <p><b class="ui">Show measured outlines and flags</b> draws each colony's outline on the plate. <b class="ui">Export colony table</b> shares a CSV with one row per colony.</p>
+  <h4>Colony outlines and the median diameter</h4>
+  <p>The census measures colonies from their <b>outlines</b>, the colony edge found in the photo inside each mark. The outline is made in one of two ways:</p>
+  <ul>
+    <li><b>Traced outline</b> (cyan on the plate): for a colony standing alone. The app follows 72 rays out from the center of the mark and places the edge where the color changes halfway from the colony to the agar around it. The outline is smoothed and cut back to the mark: it reaches at most a fifth of the mark’s radius past the mark’s edge. Only colonies whose edge is clear enough (good contrast with the agar, outline 0.6 to 1.5 times the mark’s size) get a traced outline; the others are not measured. Double tap a mark and look for <b>outline Ø</b> in the facts.</li>
+    <li><b>Network outline</b> (violet): for a colony that touches another one. A small outline network separates the colony from its neighbors. Its outlines are scaled down (×0.84) to match the edges of traced outlines. You can also ask for a network outline on a colony standing alone (<b class="ui">Outline with network</b> in its facts); it then counts in the median of colonies standing alone. Treat the shape of a network outline as a rough guide.</li>
+  </ul>
+  <p>The <b>diameter</b> of an outline is the diameter of a circle with the same area. Because the outline sits on the colony edge, inside or close to the mark, the median diameter in the census is usually <b>smaller</b> than the median in <a href="#size">Size distribution</a>, which uses the marks.</p>
+  <p class="note">The outline depends on the mark. A mark that is <b>too small</b> cuts the outline short, so the colony looks smaller than it is and its shape follows the mark; a mark that is far too large or too small may give no outline at all. Check and resize marks before you rely on sizes, shapes or halos.</p>
+  <h4 id="halo">Halo</h4>
+  <p>The halo is measured outward from the colony’s outline (or from the mark, if the colony has no outline). Starting 0.3 mm outside the edge, the app compares rings of agar 0.1 mm wide with the agar farther away. The halo ends at the first ring that no longer differs; it is reported only if it is at least 0.6 mm wide. Spreading colonies are not judged.</p>
+  <p class="note"><b>Pseudo-halo.</b> If a mark is too small, the outline stops short of the true colony edge. The colony’s own rim then lies outside the outline and is measured as a halo. A halo about as wide as the gap between mark and colony edge is usually the rim, not a real zone in the agar. Make the mark fit the colony and the measurement runs again.</p>
 
   <h3 id="label">Plate name and printed labels</h3>
   <p>Type a name under <b class="ui">Plate name</b>, or tap the plate name next to the count. It replaces the photo’s file name on screen, in the Plates list and in shared results.</p>
