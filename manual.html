@@ -39,7 +39,7 @@
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For iPhone · version 0.4.83</p>
+  <p class="meta">For iPhone · version 0.4.91</p>
 
   <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a short description of the plate. You can check and correct every mark. Everything runs on your device, offline.</p>
 
@@ -132,7 +132,29 @@
     <tr><td>↶ ↷</td><td>Undo and redo. Undo also brings back marks, flags and areas you deleted.</td></tr>
   </table>
   <h3 id="marks">Double tap on a mark</h3>
-  <p>Double tap a mark (with no edit tool chosen, or with <b class="ui">Move / resize</b>) to see the colony's facts: its size, shape, color and outline type. Tap anywhere else to close them. To delete a mark use <b class="ui">Delete</b>, and to reshape it use <b class="ui">Move / resize</b> (both under <b class="ui">Edit</b>).</p>
+  <p>Double tap a mark (with no edit tool chosen, or with <b class="ui">Move / resize</b>) to see the colony's facts: its size, shape, outline, color and halo (see <a href="#shape">Shape and outline</a> below). Tap anywhere else to close them. To delete a mark use <b class="ui">Delete</b>, and to reshape it use <b class="ui">Move / resize</b> (both under <b class="ui">Edit</b>).</p>
+  <h4 id="shape">Shape and outline in the facts</h4>
+  <p>Both come from the colony’s <b>outline</b>, the edge found in the photo inside the mark (see <a href="#outlines">Colony outlines</a> under Results). <b>Shape</b> tells how round the colony is. <b>Outline</b> describes its edge (the colony margin). Neither is measured from the mark itself.</p>
+  <p><b>Shape</b> is the colony’s aspect ratio: the outline is replaced by the ellipse with the same spread of points around its center (second moments), and the long axis is divided by the short axis. A circle gives 1.00. The line under it gives the ratio and the ellipse’s long × short axis in mm.</p>
+  <table>
+    <tr><th>Shape</th><th>Aspect ratio</th></tr>
+    <tr><td>round</td><td>below 1.15</td></tr>
+    <tr><td>slightly elongated</td><td>1.15 to 1.4</td></tr>
+    <tr><td>elongated</td><td>1.4 or more (the census counts these as elongated)</td></tr>
+    <tr><td>not measured (touches another colony)</td><td>the colony touches another mark and has no network outline</td></tr>
+    <tr><td>not measured (faint edge)</td><td>the colony stands alone, but its edge differs too little from the agar for a reliable outline</td></tr>
+  </table>
+  <p><b>Outline</b> is judged in a way that depends on how the outline was made:</p>
+  <table>
+    <tr><th>Outline</th><th>How it is judged</th></tr>
+    <tr><td>entire · slightly irregular · irregular</td><td><b>Traced outline</b> (colony standing alone). The app fits a smooth oval to the 72 edge points and measures how far the edge departs from it on average, as a share of the mean radius (roughness). Below 4% is <b>entire</b> (smooth, even edge), 4–8% is <b>slightly irregular</b> and 8% or more is <b>irregular</b>. Single spikes from grain or glints are removed first.</td></tr>
+    <tr><td>too small to judge</td><td>Traced outline with a mean radius under 8 pixels in the photo: too few pixels to tell a rough edge from noise. Move the phone closer or use a sharper photo.</td></tr>
+    <tr><td>entire · irregular</td><td><b>Network outline</b> (touching colony, or one you switched with <b class="ui">Outline with network</b>). Judged from solidity, the outline’s area divided by the area of its convex hull (the outline with every dent filled in): 0.92 or more is <b>entire</b>, below is <b>irregular</b>. Only a rough guide, because the network draws smooth outlines.</td></tr>
+    <tr><td>not judged</td><td>Network outline of a colony pressed between two or more neighbors and stretched (aspect ratio 1.7 or more): its edge is shaped by the neighbors, not by its growth.</td></tr>
+    <tr><td>filamentous</td><td><b>Spreading colony</b>. The edge is traced along the branches (or drawn around the branch tips when tracing fails). <b>Branching</b> is the growth area divided by the area around the branch tips: 1 is a smooth edge, lower values mean more agar between branches. Shape here comes from the area around the tips; <b>spread Ø</b> is its diameter.</td></tr>
+  </table>
+  <p>A red note <b>“Outline has a neck”</b> appears when a traced outline about the size of the mark is pinched in the middle (solidity below 0.85, or aspect ratio over 1.8 with solidity below 0.9). It may be two colonies grown together that need two marks.</p>
+  <p class="note"><b>What they mean.</b> Round colonies with an entire edge are typical of many bacteria grown well apart. Elongation or an irregular edge can be real (spreading, swarming or mold growth), but it is often caused by the measurement: two merged colonies, a neighbor, a glint, a scratch or a streak in the agar, or a mark that does not fit the colony. A mark that is too small cuts the outline short and makes it follow the mark’s shape. Look at the photo before you trust an irregular or elongated result.</p>
 
   <h2 id="results">7. Results</h2>
   <p>Tap <b class="ui">Results</b>, or tap the count. Sections with a heading open and close when you tap them. Tap <b>ⓘ</b> next to an item for a short explanation.</p>
@@ -199,7 +221,7 @@
     <tr><td>Agar area occupied</td><td>The percentage of the agar covered by colony marks. Excluded areas are not counted as agar.</td></tr>
   </table>
   <p><b class="ui">Show measured outlines and flags</b> draws each colony's outline on the plate. <b class="ui">Export colony table</b> shares a CSV with one row per colony.</p>
-  <h4>Colony outlines and the median diameter</h4>
+  <h4 id="outlines">Colony outlines and the median diameter</h4>
   <p>The census measures colonies from their <b>outlines</b>, the colony edge found in the photo inside each mark. The outline is made in one of two ways:</p>
   <ul>
     <li><b>Traced outline</b> (cyan on the plate): for a colony standing alone. The app follows 72 rays out from the center of the mark and places the edge where the color changes halfway from the colony to the agar around it. The outline is smoothed and cut back to the mark: it reaches at most a fifth of the mark’s radius past the mark’s edge. Only colonies whose edge is clear enough (good contrast with the agar, outline 0.6 to 1.5 times the mark’s size) get a traced outline; the others are not measured. Double tap a mark and look for <b>outline Ø</b> in the facts.</li>
