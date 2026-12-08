@@ -38,7 +38,7 @@
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For iPhone · version 0.4.71</p>
+  <p class="meta">For iPhone · version 0.4.80</p>
 
   <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a short description of the plate. You can check and correct every mark. Everything runs on your device, offline.</p>
 
@@ -82,7 +82,7 @@
     <tr><td>Open</td><td>Opens photos from your library, or saved <code>.colony</code> plates from Files.</td></tr>
     <tr><td>Run detection</td><td>Counts the plate again, for example after you move the boundary.</td></tr>
     <tr><td>Saved</td><td>Shows that your changes are saved automatically ("Saving…" while it works).</td></tr>
-    <tr><td>⋯</td><td>The menu: open, fit the whole plate on screen, share, the Getting started and Editing tours, this manual, feedback, support, privacy policy and About.</td></tr>
+    <tr><td>⋯</td><td>The menu: open, fit the whole plate on screen, share, the Getting started and Editing tours, the camera tutorial video, this manual, feedback, support, privacy policy and About.</td></tr>
     <tr><td>Count (e.g. "42 colonies")</td><td>The number of colonies inside the agar boundary. Tap it to open or close Results.</td></tr>
     <tr><td>⚠ badge under the count</td><td>The number of things the app asks you to check, for example the agar boundary. Tap the count to see them at the top of Results (red ⛔ items are serious).</td></tr>
     <tr><td>Plate name</td><td>Shown next to the count. Tap it to name the plate (for example the sample and dilution), or to read the name from a printed label. See <a href="#label">Plate name and printed labels</a>.</td></tr>
@@ -151,7 +151,7 @@
   <h3>CFU calculator</h3>
   <p>Enter the <b>dilution factor</b> (for example <code>10^5</code>, <code>1e5</code> or <code>100000</code>) and the <b>plating volume</b> in µL. EnCFU shows:</p>
   <p class="note">CFU/mL of the original sample = colonies × dilution factor ÷ plated volume (mL)</p>
-  <p>Example: 42 colonies, dilution 10⁵, 100 µL plated → 42 × 10⁵ ÷ 0.1 = 4.2 × 10⁷ CFU/mL. To get the total CFU in the parent suspension, multiply CFU/mL by its volume in mL. The values are saved with the plate.</p>
+  <p>Example: 42 colonies, dilution 10⁵, 100 µL plated → 42 × 10⁵ ÷ 0.1 = 4.2 × 10⁷ CFU/mL. To get the total CFU in the parent suspension, multiply CFU/mL by its volume in mL. The values are saved with the plate; a new plate starts with both fields empty.</p>
 
   <h3>Size distribution</h3>
   <p>The share of colonies in each diameter class (from under 1 mm to over 5 mm), with the median diameter. Sizes in mm depend on the scale (see <a href="#settings">Agar diameter</a>).</p>
@@ -198,15 +198,6 @@
     <tr><td>Search only inside my boundary</td><td>Detection uses the boundary you set with the Boundary tool instead of looking for the agar. Use it when the app can't find the agar edge.</td></tr>
     <tr><td>Delete detected marks</td><td>Removes every mark the app placed and keeps the ones you added, for counting a plate by hand. Undo brings them back.</td></tr>
   </table>
-  <p>Tap <b class="ui">Advanced</b> for the colony finder. Most users never need to change it.</p>
-  <table>
-    <tr><td>Colony finder</td><td><b>Neural network (recommended)</b>: a small network trained on public plate photos places the marks. Best for most plates.
-      <br><b>Classic image analysis</b>: marks colonies by brightness. Try it on unusual agar, or when the network misses many colonies.
-      <br><b>Network + image analysis</b>: the network's marks plus image-analysis marks. Can help on difficult plates.
-      <br>Changing the finder counts the plate again. Use the same finder on plates you compare.</td></tr>
-    <tr><td>Threshold (classic and combined only)</td><td>Lower it to find fainter colonies; raise it if the background is picked up. Use the same threshold on plates you compare.</td></tr>
-    <tr><td>Calibrate by tapping colonies (classic and combined only)</td><td>Tap a few typical colonies (green pins), or a few false marks (red pins), then Apply. The detection adjusts to this plate.</td></tr>
-  </table>
   <h3>Scale</h3>
   <table>
     <tr><td>Agar diameter (mm)</td><td>The inner diameter of the agar, for example 87 mm in a standard 90 mm dish. It sets the scale for every size in mm. Enter the diameter of your dishes for correct sizes.</td></tr>
@@ -252,7 +243,8 @@
   <h2 id="help">12. Help and feedback</h2>
   <ul>
     <li><b class="ui">⋯ ▸ Getting started tour</b>: replays the first-run tour.</li>
-    <li><b class="ui">⋯ ▸ Editing tour</b>: how to correct marks, the boundary, flags and areas.</li>
+    <li><b class="ui">⋯ ▸ Editing tour</b>: how to correct marks, the boundary, flags and areas. Most steps show a short looping clip of the tool in use; tap a clip to pause it.</li>
+    <li><b class="ui">⋯ ▸ Camera tutorial (45 s video)</b>: taking a plate photo in the app, from Photograph a plate to Use photo. It is kept in the app, so it also plays offline.</li>
     <li><b class="ui">⋯ ▸ User manual</b>, <b class="ui">Support</b> and <b class="ui">Privacy policy</b>: these pages, kept in the app so they also work offline.</li>
     <li><b class="ui">⋯ ▸ Send feedback</b>: opens a draft email with the app version and device details (never photos, plate names or counts). Nothing is sent until you press Send in your mail app.</li>
     <li><b class="ui">⋯ ▸ About</b>: the app version and credits.</li>
