@@ -39,7 +39,7 @@
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For iPhone · version 0.4.91</p>
+  <p class="meta">For iPhone · version 0.4.98</p>
 
   <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a short description of the plate. You can check and correct every mark. Everything runs on your device, offline.</p>
 
@@ -123,14 +123,29 @@
     <tr><th>Tool</th><th>How to use it</th></tr>
     <tr><td>Add</td><td>Tap a missed colony to mark it at the default size. Drag from the colony's center to set the size yourself.</td></tr>
     <tr><td>Draw</td><td>Draw a loop around a colony to mark it at exactly that size and shape. Tap a colony to add it sized to its edge. Scratch back and forth over marks to delete them.</td></tr>
-    <tr><td>Delete</td><td>Tap a mark or a pink flag to remove it. Tap inside an area (away from marks) to remove the area.</td></tr>
+    <tr><td>Delete</td><td>Tap a mark or a pink flag to remove it. Tap inside an area or a ROI (away from marks) to remove it; the marks inside stay.</td></tr>
     <tr><td>Move / resize</td><td>Tap a mark to select it. Drag the center to move it, the rim to scale it, the square handles to stretch one axis, and the round handle to rotate it.</td></tr>
     <tr><td>Boundary</td><td>Moves the agar boundary. Drag along the agar edge to trace it (part of the way is enough), or drag the handles. Then tap <b class="ui">Run detection</b> to count inside the new boundary.</td></tr>
     <tr><td>Area</td><td>Draw a loop around part of the plate. Choose the kind first:
       <br><b>Excluded</b>: an agar defect, bubble, label or scratch. Nothing inside is detected or counted.
       <br><b>Dense</b>: a patch of crowded colonies. They are still counted.</td></tr>
-    <tr><td>↶ ↷</td><td>Undo and redo. Undo also brings back marks, flags and areas you deleted.</td></tr>
+    <tr><td>ROI</td><td>Drag a rectangle to count the colonies inside it on their own. See <a href="#roi">Regions of interest</a>.</td></tr>
+    <tr><td>↶ ↷</td><td>Undo and redo. Undo also brings back marks, flags, areas and ROIs you deleted.</td></tr>
   </table>
+  <h3 id="roi">Regions of interest (ROI)</h3>
+  <p>A region of interest (ROI) is a red rectangle that gives a separate count for one part of the plate, for example one sector of a plate with several samples, a spot, or a streak. ROIs only count: they do not change detection, the plate count, the agar boundary or any other result.</p>
+  <ul>
+    <li><b>Make one:</b> tap <b class="ui">Edit ▸ ROI</b> and drag a rectangle with one finger. The ROIs are named ROI1, ROI2 and so on. The name and the count are shown above each ROI, for example “ROI1: 24”.</li>
+    <li><b>Change one:</b> with the ROI tool chosen, tap a ROI to select it. Drag the inside to move it, a red corner square to resize it (the opposite corner stays put), or the round handle above it to rotate it.</li>
+    <li><b>What is counted:</b> each counted colony whose center lies inside the rectangle. Colonies outside the agar boundary or in excluded areas are not counted, as in the plate count. A colony on the edge of a ROI counts if its center is inside. A colony inside two overlapping ROIs counts in both.</li>
+    <li><b>The ROI box</b> at the bottom of the plate (shown while the ROI tool is chosen):
+      <br><b class="ui">Select all</b> selects every ROI on the plate; dragging one of them then moves them all.
+      <br><b class="ui">Copy</b> copies the selected ROIs, or all of them when none is selected.
+      <br><b class="ui">Paste</b> puts the copied ROIs on the plate on screen at exactly the same place in the image (the same pixels). Use it to count the same regions on replicate plates photographed the same way, then move them if needed. Pasted ROIs keep their names when those are free.
+      <br><b class="ui">Delete</b> removes the selected ROIs (↶ brings them back).</li>
+    <li><b>Where the counts go:</b> under the count in <b class="ui">Results</b> (one row per ROI), with <b class="ui">Share ROI table</b>, a CSV with the columns Plate name, ROI and Count. They are also in <b class="ui">Share results</b>, in the picture with marks and in the plate file. ROIs are kept with the plate.</li>
+  </ul>
+  <p class="note">The count in a ROI follows the marks. Check the marks inside a ROI before you use its count, and move or redraw the ROI after you change the boundary or excluded areas.</p>
   <h3 id="marks">Double tap on a mark</h3>
   <p>Double tap a mark (with no edit tool chosen, or with <b class="ui">Move / resize</b>) to see the colony's facts: its size, shape, outline, color and halo (see <a href="#shape">Shape and outline</a> below). Tap anywhere else to close them. To delete a mark use <b class="ui">Delete</b>, and to reshape it use <b class="ui">Move / resize</b> (both under <b class="ui">Edit</b>).</p>
   <h4 id="shape">Shape and outline in the facts</h4>
@@ -238,7 +253,7 @@
   <p>If the plate has a printed label, tap <b class="ui">Read label</b> in the Plate name window (or <b class="ui">Read plate label</b> in Results). EnCFU reads printed text and barcodes (QR, Data Matrix, Code 128 and others) on the iPhone, offline. It also reads a label on the dish base that shows mirror-written through the agar. What it finds appears as buttons, barcodes first (▦); tap one to add it to the name, edit if needed, and tap <b class="ui">Save</b>. Nothing changes until you tap Save. If the label is not in the plate photo or is too small, tap <b class="ui">From another photo</b> and choose or take a close-up of the label. Handwriting is often not read.</p>
 
   <h3>Share results</h3>
-  <p>The button at the bottom shares a CSV file with the plate's results: count, CFU/mL, size and color classes, agar area occupied and the app version.</p>
+  <p>The button at the bottom shares a CSV file with the plate's results: count, CFU/mL, size and color classes, agar area occupied, the count in each ROI (if the plate has ROIs) and the app version.</p>
 
   <h2 id="settings">8. Settings</h2>
   <h3>Detection</h3>
@@ -273,9 +288,9 @@
   <h2 id="share">10. Sharing and saving</h2>
   <p>In <b class="ui">⋯ ▸ Share</b>:</p>
   <table>
-    <tr><td>Picture with marks (PNG)</td><td>An image of the plate with all marks, for reports and lab notebooks.</td></tr>
+    <tr><td>Picture with marks (PNG)</td><td>An image of the plate with all marks (and ROIs with their counts), for reports and lab notebooks.</td></tr>
     <tr><td>Colony table (CSV)</td><td>One row per colony: position, diameter, shape, whether it was detected or added, and whether it is inside the boundary. Opens in Excel or R.</td></tr>
-    <tr><td>Plate file (.colony)</td><td>The photo, marks, boundary, scale and results in one file. Open it later in EnCFU to continue editing, or send it to a colleague.</td></tr>
+    <tr><td>Plate file (.colony)</td><td>The photo, marks, boundary, ROIs, scale and results in one file. Open it later in EnCFU to continue editing, or send it to a colleague.</td></tr>
   </table>
   <p>Files go through the iOS share sheet: save them to Files, AirDrop them, or send them by mail.</p>
 
