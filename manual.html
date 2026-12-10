@@ -39,7 +39,7 @@
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For iPhone · version 0.4.98</p>
+  <p class="meta">For iPhone · version 0.4.99</p>
 
   <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a short description of the plate. You can check and correct every mark. Everything runs on your device, offline.</p>
 
@@ -73,7 +73,7 @@
     <li>Check the marks. Tap <b class="ui">Edit</b> to add missed colonies or delete false marks.</li>
     <li>Tap <b class="ui">Results</b>, enter the dilution factor and plated volume, and read CFU/mL.</li>
   </ol>
-  <p>The first time you open the app, a short tour shows these steps on an example plate. Replay it any time with <b class="ui">⋯ ▸ Getting started tour</b>. A second, optional tour, <b class="ui">⋯ ▸ Editing tour</b>, shows how to correct a count: the agar boundary, adding, moving, resizing and deleting marks, drawing, flags, and Excluded and Dense areas.</p>
+  <p>The first time you open the app, a short tour shows these steps on an example plate. Replay it any time with <b class="ui">⋯ ▸ Getting started tour</b>. A second, optional tour, <b class="ui">⋯ ▸ Editing tour</b>, shows how to correct a count: the agar boundary, adding, moving, resizing and deleting marks, drawing, flags, and Excluded and Dense areas. A third, <b class="ui">⋯ ▸ Results tour</b>, explains the results: the count, CFU, size and color distributions, plating homogeneity, the colony census and counting part of the agar with a ROI.</p>
 
   <h2 id="screen">2. The main screen</h2>
   <p>When no plate is open, the start screen shows a <b>Safety first</b> reminder, <b class="ui">Photograph a plate</b> (with a hint: lid off if your rules allow, on a dark background, or lit from below in a dark box), <b class="ui">Open photos</b>, and <b class="ui">Plates on this phone</b> once you have kept plates. With a plate open, the screen has these items:</p>
@@ -83,7 +83,7 @@
     <tr><td>Open</td><td>Opens photos from your library, or saved <code>.colony</code> plates from Files.</td></tr>
     <tr><td>Run detection</td><td>Counts the plate again, for example after you move the boundary.</td></tr>
     <tr><td>Saved</td><td>Shows that your changes are saved automatically ("Saving…" while it works).</td></tr>
-    <tr><td>⋯</td><td>The menu: open, fit the whole plate on screen, share, the Getting started and Editing tours, the camera tutorial video, this manual, feedback, support, privacy policy and About.</td></tr>
+    <tr><td>⋯</td><td>The menu: open, fit the whole plate on screen, share, the Getting started, Editing and Results tours, the camera tutorial video, this manual, feedback, support, privacy policy and About.</td></tr>
     <tr><td>Count (e.g. "42 colonies")</td><td>The number of colonies inside the agar boundary. Tap it to open or close Results.</td></tr>
     <tr><td>⚠ badge under the count</td><td>The number of things the app asks you to check, for example the agar boundary. Tap the count to see them at the top of Results (red ⛔ items are serious).</td></tr>
     <tr><td>Plate name</td><td>Shown next to the count. Tap it to name the plate (for example the sample and dilution), or to read the name from a printed label. See <a href="#label">Plate name and printed labels</a>.</td></tr>
@@ -197,7 +197,7 @@
   <p id="showbar"><b>Show these colonies on the plate:</b> tap a bar once to select it, then tap it again and choose <b class="ui">Yes</b>. The plate opens with the colonies of that size ringed in cyan and the others dimmed; a chip above the plate (for example “3–4 mm · 16”) names the group. Tap <b class="ui">✕</b> on the chip to show all marks again. The same works for the color bars, which helps to find one kind of colony in a mixed sample.</p>
 
   <h3>Plating homogeneity</h3>
-  <p>Switch on <b class="ui">Analyze spatial homogeneity</b> to check how evenly the sample was spread. It needs at least 15 counted colonies and the agar boundary. The plate is compared with 99 random layouts of the same number of colonies:</p>
+  <p>Switch on <b class="ui">Analyze plating homogeneity</b> to check how evenly the sample was spread. It needs at least 15 counted colonies and the agar boundary. The plate is compared with 99 random layouts of the same number of colonies:</p>
   <ul>
     <li><b>Overall</b>: Homogeneous, Somewhat homogeneous, or Not homogeneous.</li>
     <li><b>Clustering</b>: whether colonies have more neighbors within 5 mm than chance. Clustered growth makes merged colonies and count errors more likely.</li>
@@ -307,6 +307,7 @@
   <ul>
     <li><b class="ui">⋯ ▸ Getting started tour</b>: replays the first-run tour.</li>
     <li><b class="ui">⋯ ▸ Editing tour</b>: how to correct marks, the boundary, flags and areas. Most steps show a short looping clip of the tool in use; tap a clip to pause it.</li>
+    <li><b class="ui">⋯ ▸ Results tour</b>: what each part of Results means, on a busier example plate (237 colonies). It shows one size group ringed on the plate and a ROI with its count, and switches on plating homogeneity for the tour only; nothing is saved.</li>
     <li><b class="ui">⋯ ▸ Camera tutorial (45 s video)</b>: taking a plate photo in the app, from Photograph a plate to Use photo. It is kept in the app, so it also plays offline.</li>
     <li><b class="ui">⋯ ▸ User manual</b>, <b class="ui">Support</b> and <b class="ui">Privacy policy</b>: these pages, kept in the app so they also work offline.</li>
     <li><b class="ui">⋯ ▸ Send feedback</b>: opens a draft email with the app version and device details (never photos, plate names or counts). Nothing is sent until you press Send in your mail app.</li>
