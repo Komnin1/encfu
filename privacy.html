@@ -12,6 +12,8 @@
   main { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
   h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
   h2 { font-size: 1.2rem; margin: 2.2em 0 .5em; }
+  h3 { font-size: 1.02rem; margin: 1.6em 0 .3em; }
+  code { overflow-wrap: anywhere; }
   p, li { max-width: 68ch; }
   ul { padding-left: 1.3em; }
   li { margin: .3em 0; }
@@ -27,7 +29,7 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="meta">EnCFU for iPhone · Effective 1 December 2026</p>
+  <p class="meta">EnCFU for iPhone and Mac · Effective December 12, 2026</p>
 
   <div class="summary">
     <p><strong>In short: EnCFU does not collect your data.</strong></p>
@@ -38,7 +40,10 @@
   <p>EnCFU is developed by Arkadiy A. Bazhin, the seller named on the App Store. If you have a question about this policy or your data, email <a href="mailto:furimazine.apps@gmail.com">furimazine.apps@gmail.com</a>.</p>
 
   <h2>What stays on your device</h2>
-  <p>EnCFU counts bacterial colonies in photos of agar plates. Everything it needs is kept in the app's own storage on your iPhone or iPad:</p>
+  <p>EnCFU counts bacterial colonies in photos of agar plates. What it keeps stays on your own device.</p>
+
+  <h3>On iPhone and iPad</h3>
+  <p>Everything is kept in the app's own storage:</p>
   <ul>
     <li><strong>Plate photos</strong> that you take with the camera or open from Photos or Files.</li>
     <li><strong>Results</strong>: colony marks, counts, outlines, measurements, plate names and the values you enter in the CFU calculator.</li>
@@ -48,23 +53,38 @@
   </ul>
   <p>We cannot see any of this. Like other app data, it may be included in your device's iCloud Backup or computer backup, which belong to your Apple Account and which we have no access to. To delete it, delete plates in the app, or delete the app. Deleting the app deletes all kept plates, so save or share any you need first.</p>
 
+  <h3>On the Mac</h3>
+  <p>Your photos and saved plates stay in the folders where you keep them. EnCFU can open only the files and folders that you choose or drop on its window. In its own storage on your Mac, the app keeps:</p>
+  <ul>
+    <li><strong>Autosaved work</strong>: the marks, boundary, notes, results and values for each photo you open, and up to 25 earlier versions for History. It does not keep a copy of the photo there.</li>
+    <li><strong>Replicate groups</strong>: their names, your notes and links to the saved plates in them.</li>
+    <li><strong>The folders you chose</strong> for the file browser, so you don't have to choose them again.</li>
+    <li><strong>Settings</strong> and the same <strong>short error log</strong> as on iPhone.</li>
+  </ul>
+  <p>We cannot see any of this. It may be included in backups you make, for example with Time Machine. If you keep photos or plates in iCloud Drive or another cloud folder, that service stores them under your agreement with it.</p>
+  <p><strong>To delete it:</strong> moving EnCFU to the Trash removes the app, but macOS may keep its storage. To remove that too, quit EnCFU, choose <strong>Go ▸ Go to Folder…</strong> in the Finder, enter <code>~/Library/Containers</code>, and move the folder named EnCFU (or com.komnin1.encfu) to the Trash. This does not delete your photos or saved plate files.</p>
+
+  <h3>Files you save and share</h3>
+  <p>A plate file (<code>.colony</code>) contains an exact copy of the photo together with your marks and results. If the photo file includes details such as the date, the camera or the location, the plate file includes them too. Keep this in mind when you share one.</p>
+
   <h2>Camera and Photos</h2>
+  <p>This section is about iPhone and iPad. The Mac app does not use the camera or your Photos library.</p>
   <ul>
     <li>The app asks for <strong>camera</strong> access only so you can photograph plates. The pictures go straight to the analysis inside the app.</li>
     <li>Photos you take in the app are also <strong>added to your Photos library</strong>, if you allow it. The app asks only for permission to <em>add</em> photos. It does not read your library: when you open a photo, iOS lets you pick it, and the app receives only that photo.</li>
-    <li>The app does not ask for your location and does not read the location stored in photos.</li>
-  </ul>
+    </ul>
+  <p>On every device, the app does not ask for your location and does not read the location stored in photos.</p>
 
   <h2>No internet connection</h2>
-  <p>EnCFU does not connect to the internet. Counting, including the neural network, runs entirely on your device and works offline. Nothing you photograph or count is sent to us or to anyone else.</p>
+  <p>EnCFU does not connect to the internet. Links in the app open in your web browser only when you click or tap them. Counting, including the neural network, runs entirely on your device and works offline. Nothing you photograph or count is sent to us or to anyone else.</p>
 
   <h2>Sending feedback</h2>
   <p>If you use <strong>Send feedback</strong>, the app opens a draft email in your own mail app. Nothing is sent unless you press Send there. The draft contains:</p>
   <ul>
     <li>the message you type, and</li>
-    <li>if you leave "Include app details" ticked: the app version, device and iOS version, screen size, language, and the last 10 error messages.</li>
+    <li>if you leave "Include app details" ticked: the app version, the type of device and system version, screen size, language, and the last 10 error messages.</li>
   </ul>
-  <p>It never contains your photos, plate names or counts, unless you attach or type them yourself. When you email us, we receive your email address and what you wrote. We use it only to reply to you and to fix problems, we do not share it, and we delete it when it is no longer needed. You can ask us to delete your emails at any time.</p>
+  <p>The app never adds your photos, plates or counts. You can read the details before you send them; in rare cases an error message may name a file. Remove anything you don't want to share. When you email us, we receive your email address and what you wrote. We use it only to reply to you and to fix problems, we do not share it, and we delete it when it is no longer needed. You can ask us to delete your emails at any time.</p>
 
   <h2>What we don't do</h2>
   <ul>
@@ -85,8 +105,8 @@
   <h2>Changes to this policy</h2>
   <p>If the app changes how it handles data, we will update this page and the date at the top before the new version is released.</p>
 
-  <nav><a href="support.html">Support</a><a href="manual.html">User manual</a></nav>
-  <p class="tm">iPhone, iPad and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  <nav><a href="support.html">Support</a><a href="manual.html">Manual for iPhone</a><a href="manual-mac.html">Manual for Mac</a></nav>
+  <p class="tm">App Store, Finder, iCloud, iCloud Drive, iPad, iPhone, Mac, macOS and Time Machine are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
 </main>
 </body>
 </html>
