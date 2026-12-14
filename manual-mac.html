@@ -45,7 +45,7 @@
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For Mac · version 1.4.102 · macOS 12 or later, Mac with Apple silicon</p>
+  <p class="meta">For Mac · version 1.4.103 · macOS 12 or later, Mac with Apple silicon</p>
 
   <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a description of the plate. You can check and correct every mark. Everything runs on your Mac, offline.</p>
   <p>Do you use EnCFU on iPhone? It has <a href="manual.html">its own manual</a>.</p>
@@ -75,8 +75,9 @@
   </div>
 
   <h2 id="start">1. Quick start</h2>
+  <p>The first time you open EnCFU, a one-minute <b>Getting started tour</b> counts an example plate and shows where everything is. Click <b class="ui">Skip tour</b> (or press <kbd>Esc</kbd>) to leave it, and replay it any time from <b class="ui">Help ▸ Getting Started Tour</b>. Nothing in the tour is saved.</p>
   <ol>
-    <li>Choose <b class="ui">File ▸ Open…</b> (<kbd>⌘O</kbd>) and pick one or more plate photos. You can also drop photos on the window.</li>
+    <li>On the start screen, click <b class="ui">Open photos or plates…</b> and pick one or more plate photos. At any time you can also use <b class="ui">File ▸ Open…</b> (<kbd>⌘O</kbd>) or drop photos on the window. No photo at hand? Click <b class="ui">Try an example plate</b>.</li>
     <li>EnCFU counts the colonies straight away. The number is at the top of the side panel.</li>
     <li>Check the yellow line: it should follow the edge of the agar. Then check the marks.</li>
     <li>Click <b class="ui">Add</b> to mark missed colonies, or <b class="ui">Delete</b> to remove false marks. Look closely next to the dish wall: reflections there can hide colonies.</li>
@@ -138,7 +139,7 @@
   </ul>
 
   <h2 id="edit">6. Correcting the marks</h2>
-  <p>Click a tool in the toolbar, or press its key.</p>
+  <p>Click a tool in the toolbar, or press its key. <b class="ui">Help ▸ Editing Tour</b> shows each tool in a short clip; it changes nothing on your plate.</p>
   <table>
     <tr><th>Tool</th><th>How to use it</th></tr>
     <tr><td>Add <kbd>A</kbd></td><td>Click a missed colony to mark it at the default size. Drag from its center to set the size. Hold <kbd>⇧</kbd> and drag for an oval.</td></tr>
@@ -296,6 +297,7 @@
   <h3 id="name">Plate name, note and results</h3>
   <ul>
     <li><b class="ui">Plate name</b>: for example the sample and dilution. It appears over the photo, in Processed plates and in the exports.</li>
+    <li><b class="ui">Read plate label…</b> takes the name from a printed label. EnCFU reads printed text and barcodes (QR, Data Matrix, Code 128 and others) on your Mac, offline. It also reads a label on the dish base that shows mirror-written through the agar. What it finds appears as buttons, barcodes first (▦): click one or more to add them to the name, edit it if needed, and click <b class="ui">Save</b>. Nothing changes until you click Save. If the label is too small or not in the plate photo, click <b class="ui">From another photo</b> and choose a close-up of the label. Handwriting is often not read.</li>
     <li><b class="ui">Add note</b> (<kbd>⇧⌘N</kbd>): free text about the plate, saved with it.</li>
     <li><b class="ui">Export results table</b>: a CSV file with the plate’s results: count, CFU/mL, size and color classes, agar area occupied and ROI counts. It opens in Numbers or Excel.</li>
   </ul>
@@ -303,14 +305,15 @@
   <h2 id="groups">8. Replicate groups</h2>
   <p>A replicate group compares several saved plates, for example the same dilution plated three times. Groups are in the lower part of the file browser and work with saved plates, so save your plates first.</p>
   <ol>
-    <li>Under <b class="ui">Processed plates</b>, select the plates (<kbd>⌘</kbd>-click for several).</li>
+    <li>Under <b class="ui">Processed plates</b>, select the plates (<kbd>⌘</kbd>-click to pick them one by one, <kbd>⇧</kbd>-click for a whole range).</li>
     <li>Click <b class="ui">＋</b> next to <b class="ui">Replicate groups</b> and name the group.</li>
     <li>To add more plates later, drag them onto the group, or select them and click <b class="ui">Add to group</b>.</li>
     <li>Double-click the group to open its <b>group note</b>.</li>
   </ol>
   <figure><img src="mac-manual/group.jpg" alt="The group note under the plate, with the count, colony size and homogeneity of each plate and the mean of the group"><figcaption>A group note, with each plate’s result and the mean of the group.</figcaption></figure>
-  <p>The group note shows the count, median colony size and plating homogeneity of every plate, then the mean ± SD and the CV of the counts. When plates have ROIs, the <b class="ui">ROI counts</b> tab lists them by plate or by ROI. Write your own comments in the text field below the table. <b class="ui">Copy table</b> and <b class="ui">Export CSV…</b> take the table to other apps.</p>
-  <p class="note">The mean is the mean number of colonies, not CFU/mL. Deleting a group deletes its note, but not the plates in it. If you move a plate file to another disk or delete it, the group shows it as “not found”.</p>
+  <p>The group note shows the count, CFU/mL, median colony size and plating homogeneity of every plate, then the mean ± SD and the CV of the counts and of the CFU/mL. When plates have ROIs, the <b class="ui">ROI counts</b> tab lists them by plate or by ROI. Write your own comments in the text field below the table. <b class="ui">Copy table</b> and <b class="ui">Export CSV…</b> take the table to other apps.</p>
+  <p><b>CFU/mL</b> is calculated for each plate from its own dilution factor and plating volume, so enter both in the <b class="ui">CFU calculator</b> of every plate and save the plate. A plate without them shows “—” and is left out of the mean CFU/mL; the note then says, for example, “2 of 3 plates”. If the plates have different dilutions or volumes, the note says so under the mean count: compare the CFU/mL then, not the counts.</p>
+  <p class="note">Deleting a group deletes its note, but not the plates in it. If you move a plate file to another disk or delete it, the group shows it as “not found”.</p>
 
   <h2 id="save">9. Saving and exporting</h2>
   <h3>Plate files (.colony)</h3>
@@ -373,7 +376,7 @@
 
   <h2 id="iphone">12. Using EnCFU on both iPhone and Mac</h2>
   <p>Plates are not synchronized between devices, but the <code>.colony</code> file is the same on both. Photograph and count the plate on iPhone, choose <b class="ui">⋯ ▸ Share ▸ Plate file (.colony)</b> and send it to your Mac, for example with AirDrop. Open it on the Mac to correct it on a larger screen and compare replicates. It also works the other way.</p>
-  <p>The camera guide, the guided tours and reading printed plate labels are only on iPhone. The file browser, replicate groups and the <a href="#scale-sectors">Scale and sectors</a> tests are only on the Mac.</p>
+  <p>The camera guide is only on iPhone. The file browser, replicate groups and the <a href="#scale-sectors">Scale and sectors</a> tests are only on the Mac.</p>
 
   <h2 id="warnings">13. Warnings and limits</h2>
   <ul>
@@ -387,6 +390,10 @@
   <h2 id="help">14. Help and feedback</h2>
   <ul>
     <li><b class="ui">Help ▸ EnCFU Manual</b>: this manual. It opens without an internet connection.</li>
+    <li><b class="ui">Help ▸ Getting Started Tour</b>: the one-minute tour with an example plate.</li>
+    <li><b class="ui">Help ▸ Editing Tour</b>: the tools for correcting a count, each with a short clip.</li>
+    <li><b class="ui">Help ▸ Results Tour</b>: every section of the side panel, on an example plate.</li>
+    <li><b class="ui">Help ▸ Saving and Groups Tour</b>: history, the files you can save, and replicate groups. The tours save nothing, and your own plate comes back afterward.</li>
     <li><b class="ui">Help ▸ Keyboard Shortcuts</b>: all shortcuts.</li>
     <li><b class="ui">Help ▸ Support</b> and <b class="ui">Help ▸ Privacy Policy</b>: common questions, and what the app keeps on your Mac.</li>
     <li><b class="ui">Help ▸ Send Feedback…</b>: opens a draft email with the app version, system details and recent error messages. The app never adds your photos, plates or counts. Nothing is sent until you press Send in your mail app.</li>

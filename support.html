@@ -35,7 +35,7 @@
   <div class="contact">
     <p><strong>Contact:</strong> <a href="mailto:furimazine.apps@gmail.com">furimazine.apps@gmail.com</a></p>
     <p>The easiest way is <strong>⋯ ▸ Send feedback</strong> on iPhone, or <strong>Help ▸ Send Feedback…</strong> on the Mac. It adds the app version and device details, so a problem is easier to reproduce. We usually reply within a few working days.</p>
-    <p>New to the app? Read the <a href="manual.html">manual for iPhone</a> or the <a href="manual-mac.html">manual for Mac</a>. On iPhone you can also replay the tour with <strong>⋯ ▸ Getting started tour</strong>.</p>
+    <p>New to the app? Read the <a href="manual.html">manual for iPhone</a> or the <a href="manual-mac.html">manual for Mac</a>. Both apps have short guided tours: on iPhone under <strong>⋯</strong>, on the Mac in the <strong>Help</strong> menu. They cover getting started, editing and results; the Mac also has one about saving and replicate groups.</p>
   </div>
 
   <h2>What EnCFU does</h2>
@@ -72,12 +72,18 @@
 
   <h3>How do I save or share results?</h3>
   <p><strong>On iPhone:</strong> plates are saved automatically. To share, open <strong>⋯</strong> and choose the picture with marks (PNG), the colony table (CSV) or the plate file (<code>.colony</code>), or tap <strong>Share results</strong> at the bottom of Results.</p>
-  <p><strong>On the Mac:</strong> click <strong>Save plate</strong> (⌘S) to save a <code>.colony</code> file in a folder you choose. <strong>File ▸ Export</strong> saves the picture with marks and the tables.</p>
+  <p><strong>On the Mac:</strong> click <strong>Save plate</strong> (⌘S) to save a <code>.colony</code> file in a folder you choose. <strong>File ▸ Export</strong> saves the picture with marks (PNG), the colony table and ROI counts (CSV), or only the marks (JSON). <strong>Export results table</strong> in the side panel saves the count, CFU/mL, sizes and colors.</p>
   <p>A <code>.colony</code> file keeps the photo, marks, outline, scale and counts together, so you or a colleague can open and edit it again later.</p>
 
   <h3>Where are my plates stored? How do I delete them?</h3>
   <p><strong>On iPhone:</strong> only on your device, under <strong>Plates on this phone</strong>, where you can also delete them. <strong>Deleting the app deletes all kept plates</strong>, so share any you need first. App updates from the App Store keep your plates. </p>
   <p><strong>On the Mac:</strong> in the <code>.colony</code> files you save, wherever you put them. Delete them in the Finder like any other file. The app also keeps autosaved marks on your Mac; the <a href="privacy.html">Privacy Policy</a> explains how to remove them.</p>
+
+  <h3>How do I compare replicate plates?</h3>
+  <p>On the Mac, save the plates, select them under <strong>Processed plates</strong> in the file browser and click <strong>＋</strong> next to <strong>Replicate groups</strong>. The group’s report shows the count, CFU/mL, colony size and plating homogeneity of each plate, with the mean, standard deviation and CV. See <a href="manual-mac.html#groups">Replicate groups</a>.</p>
+
+  <h3>Can EnCFU read the label on my plate?</h3>
+  <p>Yes, printed text and barcodes such as QR and Code 128. Click or tap <strong>Read plate label</strong> (under <strong>Results</strong> on iPhone, under <strong>Plate name</strong> in the side panel on the Mac) and choose what to use as the plate name. Reading runs on your device, offline. Handwriting is often not read. If the label is too small in the plate photo, use <strong>From another photo</strong> with a close-up.</p>
 
   <h3>Can I move a plate between iPhone and Mac?</h3>
   <p>Yes. Share or save the plate as a <code>.colony</code> file and send it to the other device, for example with AirDrop. It opens with its photo, marks and results. Plates are not synced automatically.</p>
@@ -97,7 +103,8 @@
     <li><strong>App Store screenshots</strong> (count, editing, results, size highlight, regions of interest, colony details, analysis) and the <strong>Results tour</strong>: photo <code>sp20_img05.jpg</code>.<br>
       Source: Makrai L. et al., “Annotated dataset for deep-learning-based bacterial colony detection”, <i>Scientific Data</i> 10, 2023, <a href="https://doi.org/10.1038/s41597-023-02404-8">doi:10.1038/s41597-023-02404-8</a>; data <a href="https://doi.org/10.6084/m9.figshare.22022540">doi:10.6084/m9.figshare.22022540</a>.</li>
     <li><strong>Manual for Mac</strong>: photos <code>sp20_img01.jpg</code>, <code>sp20_img02.jpg</code>, <code>sp20_img03.jpg</code> and <code>sp20_img05.jpg</code>, from the same Makrai et al. 2023 dataset.</li>
-    <li><strong>Getting started tour</strong> and <strong>Editing tour</strong>: photo <code>sp03_img04.jpg</code>, from the same Makrai et al. 2023 dataset.</li>
+    <li><strong>Tours in the Mac app</strong>: photo <code>sp20_img05.jpg</code>; the example replicate group uses counts and sizes from <code>sp20_img01.jpg</code> to <code>sp20_img03.jpg</code>. Same dataset.</li>
+    <li>On iPhone, <strong>Getting started tour</strong> and <strong>Editing tour</strong>: photo <code>sp03_img04.jpg</code>, from the same Makrai et al. 2023 dataset.</li>
     <li><strong>App Store screenshots of the color distribution</strong>: photo <code>kpn_17</code> (<i>Klebsiella pneumoniae</i> on MacConkey agar).<br>
       Source: Du J., “Clinical Dataset of 19 Bacterial Colony Images”, Zenodo, 2026, <a href="https://doi.org/10.5281/zenodo.18256864">doi:10.5281/zenodo.18256864</a>.</li>
     <li><strong>App Store screenshots in the light theme</strong>: photo <code>IMG_7710ecoli_T4_10^-7_59.JPG</code>.<br>
