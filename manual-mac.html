@@ -45,7 +45,7 @@
 <body>
 <main>
   <h1>EnCFU user manual</h1>
-  <p class="meta">For Mac · version 1.4.103 · macOS 12 or later, Mac with Apple silicon</p>
+  <p class="meta">For Mac · version 1.4.106 · macOS 12 or later, Mac with Apple silicon</p>
 
   <p>EnCFU counts bacterial colonies on agar plates from a photo, for laboratory research use (not for medical diagnosis). It finds the agar, marks each colony, and gives you the count, CFU/mL and a description of the plate. You can check and correct every mark. Everything runs on your Mac, offline.</p>
   <p>Do you use EnCFU on iPhone? It has <a href="manual.html">its own manual</a>.</p>
@@ -134,7 +134,7 @@
   <ul>
     <li>Each colony gets a round mark. Colonies that touch get oval marks, so each one is still counted once.</li>
     <li>The <b>yellow line</b> is the agar boundary. Only colonies inside it are counted, and the area outside is dimmed.</li>
-    <li><b>Pink dashed outlines</b> are <em>unmarked growth flags</em>: growth that looks like colonies but has no mark. They are <strong>never added to the count</strong>. Check them, then add marks or delete the flag.</li>
+    <li><b>Pink dashed outlines</b> are <em>unmarked growth flags</em>: growth that looks like colonies but has no mark. A flag needs pixels of the marked colonies’ own color, so a halo around a colony, whose color lies between the agar’s and the colony’s, is not flagged. They are <strong>never added to the count</strong>. Check them, then add marks or delete the flag.</li>
     <li><b class="ui">⚠ Check boundary</b> under the count means the agar edge may be wrong. Compare the yellow line with the photo.</li>
   </ul>
 
@@ -226,7 +226,7 @@
   </table>
 
   <h3 id="scale">Scale</h3>
-  <p><b class="ui">Agar diameter (mm)</b> is the inner diameter of the agar, for example 87 mm in a standard 90 mm dish. Every size in mm depends on it, so enter the value for your dishes. If the photo shows a ruler or another known length, you can choose <b class="ui">Tools ▸ Scale</b> (<kbd>C</kbd>) instead, drag along that length and type it in mm.</p>
+  <p>Scale is the last section of the side panel, below the results. <b class="ui">Agar diameter (mm)</b> is the inner diameter of the agar, for example 87 mm in a standard 90 mm dish. Every size in mm depends on it, so enter the value for your dishes. If the photo shows a ruler or another known length, you can choose <b class="ui">Tools ▸ Scale</b> (<kbd>C</kbd>) instead, drag along that length and type it in mm.</p>
 
   <h3 id="size">Size distribution</h3>
   <p>The share of colonies in each diameter class (from under 1 mm to over 5 mm), with the median diameter.</p>
@@ -264,9 +264,9 @@
   <p>On a plate with more than 500 colonies the analysis waits until you click <b class="ui">Analyze now</b>. With more than 700, Ripley’s K uses 700 colonies picked at random.</p>
 
   <h3>Color distribution</h3>
-  <p>The share of colonies in each color group: white / cream / gray, yellow, orange / brown, red, pink, violet, blue, green and dark. Each colony is judged against the agar around it, the way a person sees it on screen, so the colors are named as they look in the photo, not as the true pigment. Lighting and the agar color affect them.</p>
+  <p>The share of colonies in each color group: white / cream / gray, yellow, orange / brown, red, pink, violet, blue, green and dark. Each colony is judged against the agar around it, the way a person sees it on screen, so the colors are named as they look in the photo, not as the true pigment. A colony is named blue only when it looks blue itself, not when it is merely less yellow than its agar. Lighting and the agar color affect them.</p>
   <ul>
-    <li><b>Plates lit from below.</b> Colonies absorb the light coming through the agar, so even white colonies can look brown or dark, just as white paper held in front of a lamp looks dark. The app names them as they look.</li>
+    <li><b>Plates lit from below.</b> Colonies absorb the light coming through the agar, so even white colonies can look brown or dark, just as white paper held in front of a lamp looks dark. The app names them as they look, and a note under the chart says the plate was lit from below.</li>
     <li><b>Blood agar.</b> Pale colonies take on the red of the agar and may be counted as pink. When pink colonies are found on red agar, a note under the chart says so.</li>
   </ul>
 
@@ -291,7 +291,8 @@
   <p>The <b>diameter</b> of an outline is the diameter of a circle with the same area. Because the outline sits on the colony edge, inside or close to the mark, the median diameter in the census is usually <b>smaller</b> than the median in <a href="#size">Size distribution</a>, which uses the marks.</p>
   <p class="note">The outline depends on the mark. A mark that is <b>too small</b> cuts the outline short, so the colony looks smaller than it is and its shape follows the mark; a mark that is far too large or too small may give no outline at all. Check and resize marks before you rely on sizes, shapes or halos.</p>
   <h4 id="halo">Halo</h4>
-  <p>The halo is measured outward from the colony’s outline (or from the mark, if the colony has no outline). Starting 0.3 mm outside the edge, the app compares rings of agar 0.1 mm wide with the agar farther away. The halo ends at the first ring that no longer differs; it is reported only if it is at least 0.6 mm wide. Spreading colonies are not judged.</p>
+  <p>The halo is measured outward from the colony’s edge: its outline (or the mark, if the colony has no outline), moved inward wherever the color has already left the colony’s own color. The colony’s own color is taken from the inner half of the outline. This way a mark that is a little too large does not hide a halo. The app first finds the color of the plain agar on this plate: agar at least 6 mm away from every colony. From the colony’s edge it then looks outward in 72 directions, in 0.1 mm steps, up to 10 mm. In each direction the halo ends where the color has come three quarters of the way back to the plain agar’s. A direction is skipped if it runs into a neighbor’s ground or reaches the dish wall, or if the color returns to the agar’s only slowly (shading). A colony needs 18 usable directions, or its halo is <b>not judged</b>.</p>
+  <p>A colony has a halo when at least half of its directions show one. The width is their median, and it is reported only if it is at least 0.6 mm and the halo is either lighter than the plain agar, as clear hemolysis and lipolysis zones are, or a green or dark brown zone close to the colony, as in alpha-hemolysis on blood agar (the agar loses its red at least as much as its lightness and yellow). Other darker zones, such as shading, the soft edge of a colony or dark areas far from colonies, are not reported. Where the zones of neighboring colonies run together, those colonies are not judged. Spreading colonies are not judged. On plates where halos cover most of the agar, no plain agar is left to compare with, and halos may be missed.</p>
   <p class="note"><b>Pseudo-halo.</b> If a mark is too small, the outline stops short of the true colony edge. The colony’s own rim then lies outside the outline and is measured as a halo. A halo about as wide as the gap between mark and colony edge is usually the rim, not a real zone in the agar. Make the mark fit the colony and the measurement runs again.</p>
 
   <h3 id="name">Plate name, note and results</h3>
